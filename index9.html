@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Poppins',sans-serif;
+background:radial-gradient(circle at top,#b3122d,#7b001c 60%,#4d0012);
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+opacity:0.15;
+z-index:-2;
+}
+
+/* Soft floating glow */
+.blur-heart{
+position:fixed;
+width:200px;
+height:200px;
+background:rgba(255,255,255,0.08);
+border-radius:50%;
+filter:blur(60px);
+animation:float 12s infinite ease-in-out alternate;
+z-index:-1;
+}
+
+@keyframes float{
+0%{transform:translateY(0px) translateX(0px)}
+100%{transform:translateY(-80px) translateX(40px)}
+}
+
+.section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:60px;
+opacity:0;
+transform:translateY(40px);
+animation:fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn{
+to{opacity:1;transform:translateY(0)}
+}
+
+.content{
+display:flex;
+align-items:center;
+gap:50px;
+max-width:1100px;
+}
+
+/* ❤️ HEART BORDER EFFECT */
+.content img{
+width:320px;
+border-radius:25px;
+padding:10px;
+background:linear-gradient(45deg,#ff004f,#ff5e9c,#ff004f);
+box-shadow:
+0 0 25px rgba(255,0,120,0.8),
+0 0 50px rgba(255,0,120,0.6),
+0 20px 60px rgba(0,0,0,0.5);
+transition:.5s;
+}
+
+.content img:hover{
+transform:scale(1.05);
+box-shadow:
+0 0 35px rgba(255,0,120,1),
+0 0 70px rgba(255,0,120,0.9),
+0 20px 60px rgba(0,0,0,0.5);
+}
+
+.text{
+font-size:2rem;
+line-height:1.7;
+font-weight:300;
+max-width:500px;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:4rem;
+margin-bottom:20px;
+text-align:center;
+}
+
+.subtitle{
+font-family:'Playfair Display',serif;
+font-size:1.4rem;
+letter-spacing:3px;
+text-align:center;
+opacity:0.9;
+margin-bottom:30px;
+}
+
+button{
+padding:14px 40px;
+font-size:1.1rem;
+border:1px solid white;
+background:transparent;
+color:white;
+border-radius:40px;
+cursor:pointer;
+margin:12px;
+transition:.4s;
+}
+
+button:hover{
+background:white;
+color:#7b001c;
+}
+
+#no2{
+position:absolute;
+}
+
+/* Floating Hearts */
+.heart{
+position:fixed;
+width:18px;
+height:18px;
+background:red;
+transform:rotate(45deg);
+animation:floatUp 8s linear infinite;
+opacity:0.6;
+z-index:0;
+}
+
+.heart:before,
+.heart:after{
+content:"";
+position:absolute;
+width:18px;
+height:18px;
+background:red;
+border-radius:50%;
+}
+
+.heart:before{top:-9px;}
+.heart:after{left:-9px;}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh) rotate(45deg);opacity:0;}
+10%{opacity:0.6;}
+100%{transform:translateY(-10vh) rotate(45deg);opacity:0;}
+}
+
+/* Burst Hearts */
+.burst{
+position:fixed;
+width:14px;
+height:14px;
+background:red;
+transform:rotate(45deg);
+animation:burstAnim 1.2s ease-out forwards;
+z-index:5;
+}
+
+.burst:before,
+.burst:after{
+content:"";
+position:absolute;
+width:14px;
+height:14px;
+background:red;
+border-radius:50%;
+}
+
+.burst:before{top:-7px;}
+.burst:after{left:-7px;}
+
+@keyframes burstAnim{
+0%{transform:scale(1) translate(0,0) rotate(45deg);opacity:1;}
+100%{transform:scale(0.5) translate(var(--x),var(--y)) rotate(45deg);opacity:0;}
+}
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="blur-heart" style="top:10%;left:15%;"></div>
+<div class="blur-heart" style="bottom:15%;right:10%;animation-delay:4s;"></div>
+
+<!-- Opening -->
+<div class="section">
+<div style="text-align:center">
+<h1>Happy Valentine’s Day</h1>
+<div class="subtitle">14 February</div>
+</div>
+</div>
+
+<!-- Love Sections -->
+<script>
+const lines=[
+"You are the quiet joy my heart searched for.",
+"In your presence, everything feels softer.",
+"You are not just my love, you are my peace.",
+"Every memory with you feels sacred.",
+"You make love feel timeless.",
+"I see my future when I look at you.",
+"You are my calm and my fire at once.",
+"You feel like destiny.",
+"You are the poetry my life was missing.",
+"With you, I am home.",
+"Your smile rewrites my bad days.",
+"You are my forever thought.",
+"You make my world complete.",
+"My heart chose you long before I realized it.",
+"You are everything gentle and everything strong."
+];
+
+for(let i=0;i<lines.length;i++){
+document.write(`
+<div class="section">
+<div class="content">
+${i%2===0 ? `
+<img src="photo${i+1}.jpg">
+<div class="text">${lines[i]}</div>
+` : `
+<div class="text">${lines[i]}</div>
+<img src="photo${i+1}.jpg">
+`}
+</div>
+</div>
+`);
+}
+</script>
+
+<!-- Proposal -->
+<div class="section">
+<div style="text-align:center;">
+<h1>May I ask you something close to my heart?</h1>
+<button id="holdHands">Hold my hands Deepu ♥</button>
+</div>
+</div>
+
+<!-- Second Screen -->
+<div id="secondScreen" class="hidden section">
+<div style="text-align:center;position:relative;">
+<h1>Will you be my Valentine for life?</h1>
+<button id="yes2">Yes</button>
+<button id="no2">No</button>
+</div>
+</div>
+
+<!-- Third Screen -->
+<div id="thirdScreen" class="hidden section">
+<div style="text-align:center;">
+<h1>So sweet of you to say Yes only 💖</h1>
+<img src="kissing-cat.gif" width="250">
+</div>
+</div>
+
+<script>
+const holdHands=document.getElementById("holdHands");
+const secondScreen=document.getElementById("secondScreen");
+const thirdScreen=document.getElementById("thirdScreen");
+const yes2=document.getElementById("yes2");
+const no2=document.getElementById("no2");
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=6+Math.random()*4+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,700);
+
+holdHands.onclick=()=>{
+document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+secondScreen.classList.remove("hidden");
+};
+
+no2.onmouseover=()=>{
+no2.style.left=Math.random()*250+"px";
+no2.style.top=Math.random()*150+"px";
+};
+
+no2.onclick=()=>{
+no2.innerText="Are you sure?";
+};
+
+yes2.onclick=()=>{
+document.querySelectorAll(".section").forEach(s=>s.classList.add("hidden"));
+thirdScreen.classList.remove("hidden");
+
+for(let i=0;i<30;i++){
+const burst=document.createElement("div");
+burst.classList.add("burst");
+burst.style.left=window.innerWidth/2+"px";
+burst.style.top=window.innerHeight/2+"px";
+burst.style.setProperty("--x",(Math.random()*400-200)+"px");
+burst.style.setProperty("--y",(Math.random()*400-200)+"px");
+document.body.appendChild(burst);
+setTimeout(()=>burst.remove(),1200);
+}
+};
+</script>
+
+</body>
+</html>
